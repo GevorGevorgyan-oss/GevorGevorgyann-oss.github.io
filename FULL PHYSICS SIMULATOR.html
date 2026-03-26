@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Physics Simulator</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #0f172a;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+            color: #38bdf8;
+        }
+
+        canvas {
+            background: #111827;
+            display: block;
+            margin: 20px auto;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>💡 Ֆիզիկական Սիմուլյատոր - Լույս, Ջուր(բեկում), հայելի (անդրադարձում)</h1>
+
+    <canvas id="sim" width="800" height="400"></canvas>
+
+    <a href="index.html">⬅ Վերադառնալ</a>
+    <script>
+        const canvas = document.getElementById("sim");
+        const ctx = canvas.getContext("2d");
+
+        let mouseX = 200;
+        let mouseY = 100;
+
+        // mouse control
+        canvas.addEventListener("mousemove", (e) => {
+            const rect = canvas.getBoundingClientRect();
+            mouseX = e.clientX - rect.left;
+            mouseY = e.clientY - rect.top;
+        });
+
+        function draw() {
+            ctx.clearRect(0, 0, 800, 400);
+
+            // WATER
+            ctx.fillStyle = "#1d4ed8";
+            ctx.fillRect(0, 200, 800, 200);
+
+            // MIRROR line
+            ctx.strokeStyle = "#e5e7eb";
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(600, 50);
+            ctx.lineTo(600, 350);
+            ctx.stroke();
+
+            // LIGHT SOURCE
+            ctx.fillStyle = "yellow";
+            ctx.beginPath();
+            ctx.arc(100, 100, 10, 0, Math.PI * 2);
+            ctx.fill();
+
+            // LIGHT RAY (to water)
+            ctx.strokeStyle = "yellow";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(100, 100);
+            ctx.lineTo(mouseX, mouseY);
+            ctx.stroke();
+
+            // REFRACTION (water bending)
+            if (mouseY > 200) {
+                ctx.strokeStyle = "orange";
+                ctx.beginPath();
+                ctx.moveTo(mouseX, mouseY);
+                ctx.lineTo(mouseX + 80, mouseY + 80);
+                ctx.stroke();
+            }
+
+            // REFLECTION from mirror
+            if (mouseX > 580) {
+                ctx.strokeStyle = "#facc15";
+                ctx.beginPath();
+                ctx.moveTo(mouseX, mouseY);
+                ctx.lineTo(700, mouseY - 50);
+                ctx.stroke();
+            }
+
+            // labels
+            ctx.fillStyle = "white";
+            ctx.fillText("Լույսի աղբյուր", 70, 80);
+            ctx.fillText("Ջուր", 10, 220);
+            ctx.fillText("Հայելի", 610, 30);
+
+            requestAnimationFrame(draw);
+        }
+
+        draw();
+    </script>
+
+</body>
+
+</html>

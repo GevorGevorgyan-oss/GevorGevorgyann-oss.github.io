@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ֆիզիկայի նախագիծ</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: linear-gradient(135deg, #e0f2fe, #eef2ff);
+        }
+
+        header {
+            background: #1d4ed8;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        a.card {
+            display: block;
+            background: white;
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: #0f172a;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        a.card:hover {
+            transform: scale(1.03);
+        }
+
+        h2 {
+            color: #1d4ed8;
+        }
+
+        .scene {
+            width: 200px;
+            height: 200px;
+            margin: 50px auto;
+            perspective: 600px;
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate 6s infinite linear;
+        }
+
+        .face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(29, 78, 216, 0.7);
+            border: 2px solid white;
+        }
+
+        /* կողմերը */
+        .front {
+            transform: translateZ(100px);
+        }
+
+        .back {
+            transform: rotateY(180deg) translateZ(100px);
+        }
+
+        .right {
+            transform: rotateY(90deg) translateZ(100px);
+        }
+
+        .left {
+            transform: rotateY(-90deg) translateZ(100px);
+        }
+
+        .top {
+            transform: rotateX(90deg) translateZ(100px);
+        }
+
+        .bottom {
+            transform: rotateX(-90deg) translateZ(100px);
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotateX(0) rotateY(0);
+            }
+
+            100% {
+                transform: rotateX(360deg) rotateY(360deg);
+            }
+        }
+
+        #refraction {
+            display: block;
+            margin: 40px auto;
+            background: #0f172a;
+            border-radius: 15px;
+        }
+
+        .hologram {
+            text-align: center;
+            font-size: 32px;
+            margin: 40px;
+            color: #00f7ff;
+            text-shadow:
+                0 0 10px #00f7ff,
+                0 0 20px #00f7ff,
+                0 0 40px #00f7ff;
+            animation: holo 2s infinite alternate;
+        }
+
+        @keyframes holo {
+            0% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        .scene2 {
+            width: 200px;
+            height: 200px;
+            margin: 50px auto;
+            perspective: 800px;
+        }
+
+        .cube2 {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #1d4ed8, #22c55e);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border-radius: 15px;
+            transform-style: preserve-3d;
+        }
+
+        .menu {
+            max-width: 900px;
+            margin: 120px auto 40px auto;
+            /* 👈 վերևից հեռու + կենտրոն */
+            text-align: center;
+        }
+
+        .row {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .card1 {
+            flex: 1;
+            min-width: 180px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: #0f172a;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+            border: 2px solid transparent;
+            /* 👈 կարևոր */
+            box-sizing: border-box;
+        }
+
+        .card1:hover {
+            transform: translateY(-3px);
+            /* 👈 առանց “էկրանի մեծանալու” */
+            background: #f0f9ff;
+            border: 2px solid #1d4ed8;
+        }
+
+        h2 {
+            color: #1d4ed8;
+            margin: 0;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Ֆիզիկայի նախագիծ</h1>
+        <p>Ընտրիր բաժինը 👇</p>
+    </header>
+
+    <div class="container">
+
+        <a class="card" href="goal.html">
+            <h2>🎯 Նպատակ</h2>
+            <p>Նախագծի նպատակները և խնդիրները</p>
+        </a>
+
+        <a class="card" href="results.html">
+            <h2>📊 Վերջնարդյունքներ</h2>
+            <p>Ինչ ենք սովորում և ստանում</p>
+        </a>
+
+    </div>
+
+    </div>
+
+    <div class="menu1">
+
+        <!-- 🔵 TOP 3 LINKS -->
+        <div class="row">
+            <a class="card1" href="goal.html">
+                <h2>🎯 aa</h2>
+            </a>
+
+            <a class="card1" href="theory.html">
+                <h2>📘 aa</h2>
+            </a>
+
+            <a class="card1" href="results.html">
+                <h2>📊 aa</h2>
+            </a>
+        </div>
+
+        <!-- 🟢 BOTTOM 4 LINKS -->
+        <div class="row">
+            <a class="card1" href="illusions.html">
+                <h2>🌀 Իլյուզիաներ</h2>
+            </a>
+
+            <a class="card1" href="SIMPLE LENS SIMULATOR.html">
+                <h2>🔎 Ոսպնյակներ</h2>
+            </a>
+
+            <a class="card1" href="prism.html">
+                <h2>🌈 aa</h2>
+            </a>
+
+            <a class="card1" href="extra.html">
+                <h2>✨ aa</h2>
+            </a>
+        </div>
+
+    </div>
+
+
+    <div class="hologram">PHYSICS PROJECT</div>
+
+    <div class="scene2">
+        <div class="cube2" id="cube2">
+            <div>OPTICS</div>
+        </div>
+    </div>
+
+    <canvas id="refraction"></canvas>
+    <div class="container">
+        <a class="card" href="FULL PHYSICS SIMULATOR.html">
+            <h2>🌀 Ֆիզիկական Սիմուլյատոր</h2>
+            <p>բեկում,անդրադարձում</p>
+        </a>
+    </div>
+    <div class="scene">
+        <div class="cube">
+            <div class="face front"></div>
+            <div class="face back"></div>
+            <div class="face right"></div>
+            <div class="face left"></div>
+            <div class="face top"></div>
+            <div class="face bottom"></div>
+        </div>
+
+        <div style="
+        width: 100%;
+        margin-top: 60px;
+        padding: 18px 0;
+        text-align: center;
+        font-size: 18px;
+        color: #38bdf8;
+        font-weight: bold;
+        letter-spacing: 2px;
+        border-top: 1px solid rgba(255,255,255,0.2);
+        background: rgba(0,0,0,0.25);
+    ">
+            📘 Ֆիզիկա 2026
+        </div>
+
+        <script>
+            const canvas = document.getElementById("refraction");
+            const ctx = canvas.getContext("2d");
+
+            canvas.width = 600;
+            canvas.height = 300;
+
+            let x = 0;
+
+            function draw() {
+                ctx.clearRect(0, 0, 600, 300);
+
+                // water line
+                ctx.fillStyle = "#1d4ed8";
+                ctx.fillRect(0, 150, 600, 150);
+
+                // light ray (before water)
+                ctx.beginPath();
+                ctx.strokeStyle = "yellow";
+                ctx.lineWidth = 3;
+                ctx.moveTo(50, 50);
+                ctx.lineTo(250, 150);
+                ctx.stroke();
+
+                // refracted ray (bent light)
+                ctx.beginPath();
+                ctx.strokeStyle = "orange";
+                ctx.moveTo(250, 150);
+                ctx.lineTo(500, 250 - Math.sin(x) * 20);
+                ctx.stroke();
+
+                x += 0.05;
+                requestAnimationFrame(draw);
+            }
+
+            draw();
+
+            const cube = document.getElementById("cube2");
+
+            document.addEventListener("mousemove", (e) => {
+                let x = (e.clientX / window.innerWidth - 0.5) * 40;
+                let y = (e.clientY / window.innerHeight - 0.5) * 40;
+
+                cube.style.transform =
+                    `rotateX(${-y}deg) rotateY(${x}deg)`;
+            });
+
+
+        </script>
+</body>
+
+</html>
